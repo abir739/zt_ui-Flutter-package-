@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'src/zt_ui_button.dart';
-import 'src/zt_ui_text_field.dart';
-import 'src/zt_ui_user_card.dart';
-import 'src/zt_ui_user_tile.dart';
+import 'zt_ui_button.dart';
+import 'zt_ui_text_field.dart';
+import 'zt_ui_user_card.dart';
+import 'zt_ui_user_tile.dart';
 
 class UiShowcaseScreen extends StatelessWidget {
   const UiShowcaseScreen({super.key});
