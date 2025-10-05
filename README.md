@@ -1,39 +1,81 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+## zt_ui
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+Reusable Flutter UI components for building consistent, modern interfaces across Zenify Trip projects (and beyond). The package provides polished widgets like buttons, text fields with basic validation, and user cards/tiles that adapt to your app theme.
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
+### Features
+- **ZTUIButton**: Primary action button with variants (`info`, `success`, `warning`, `error`), loading state, optional leading icon, and width constraint.
+- **ZTUITextField**: Text field with types (`normal`, `email`, `password`), inline validation, toggleable password visibility, and prefix icon support.
+- **ZTUIUserCard**: Card layout showing a user's avatar, name, and email with an optional overflow action.
+- **ZTUIUserTile**: Compact list-tile style user item with avatar, name, subtitle, and tap callback.
+- **Theme-aware**: Respects your app's `ColorScheme` and text styles.
 
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+### Getting started
+Add the dependency to your `pubspec.yaml` and run `flutter pub get`.
 
-## Features
-
-TODO: List what your package can do. Maybe include images, gifs, or videos.
-
-## Getting started
-
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
-
-## Usage
-
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
-
-```dart
-const like = 'sample';
+```yaml
+dependencies:
+  zt_ui: ^0.0.1
 ```
 
-## Additional information
+Import the package:
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+```dart
+import 'package:zt_ui/zt_ui.dart';
+```
+
+### Usage
+
+#### ZTUIButton
+```dart
+ZTUIButton(
+  type: ZtButtonType.info,
+  label: 'Continue',
+  isLoading: false,
+  leadingIcon: Icons.arrow_forward,
+  onPressed: () {
+    // Handle tap
+  },
+)
+```
+
+#### ZTUITextField
+```dart
+ZTUITextField(
+  type: ZtTextFieldType.email,
+  label: 'Email',
+  hint: 'you@example.com',
+  prefixIcon: Icons.email,
+  onChanged: (value) {
+    // React to changes
+  },
+)
+```
+
+#### ZTUIUserCard
+```dart
+ZTUIUserCard(
+  name: 'Ada Lovelace',
+  email: 'ada@zenify.com',
+  imageUrl: 'https://example.com/avatar.png',
+)
+```
+
+#### ZTUIUserTile
+```dart
+ZTUIUserTile(
+  name: 'Alan Turing',
+  subtitle: 'Computer Scientist',
+  onTap: () {
+    // Navigate or perform action
+  },
+)
+```
+
+### Example app
+See the `/example` directory for a runnable Flutter app demonstrating these widgets on Android, iOS, web, desktop, and more.
+
+### Contributing
+Issues and pull requests are welcome. Please ensure changes include relevant tests and follow Flutter lints.
+
+### License
+This project is licensed under the terms of the LICENSE file included in the repository.
