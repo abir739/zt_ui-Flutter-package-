@@ -39,8 +39,9 @@ class _ZTUITextFieldState extends State<ZTUITextField> {
   String? _validate(String value) {
     if (widget.type == ZtTextFieldType.email) {
       final emailRegex = RegExp(r'^.+@.+\..+$');
-      if (value.isNotEmpty && !emailRegex.hasMatch(value))
+      if (value.isNotEmpty && !emailRegex.hasMatch(value)) {
         return 'Invalid email';
+      }
     }
     if (widget.type == ZtTextFieldType.password) {
       if (value.isNotEmpty && value.length < 6) return 'Min 6 characters';

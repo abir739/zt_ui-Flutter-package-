@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'zt_ui_button.dart';
 import 'zt_ui_text_field.dart';
 import 'zt_ui_user_card.dart';
-import 'zt_ui_user_tile.dart';
+import 'zt_ui_list_tile.dart';
 
 class UiShowcaseScreen extends StatelessWidget {
   const UiShowcaseScreen({super.key});
@@ -58,7 +58,7 @@ class UiShowcaseScreen extends StatelessWidget {
           const SizedBox(height: 24),
           Text('User Tile', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
-          const ZTUIUserTile(name: 'John Smith', subtitle: 'Product Manager'),
+          const ZTUIListTile(title: 'John Smith', subtitle: 'Product Manager', icon: null,),
         ],
       ),
     );

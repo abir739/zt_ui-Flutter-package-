@@ -1,31 +1,39 @@
 import 'package:flutter/material.dart';
 
-class ZTUIUserTile extends StatelessWidget {
-  final String name;
+class ZTUIListTile extends StatelessWidget {
+  final String title;
+  final IconData? icon;
   final String subtitle;
   final String? imageUrl;
+  final Color? color;
   final VoidCallback? onTap;
 
-  const ZTUIUserTile({
+  const ZTUIListTile({
     super.key,
-    required this.name,
+    required this.title,
+    required this.icon,
     required this.subtitle,
     this.imageUrl,
+    this.color,
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final tileColor = color ?? colorScheme.primary;
+
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Ink(
         decoration: BoxDecoration(
-          color: color.surface,
+          color: colorScheme.surface,
           borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: colorScheme.outlineVariant),
         ),
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(16),
         child: Row(
           children: [
             Container(
@@ -33,7 +41,7 @@ class ZTUIUserTile extends StatelessWidget {
               height: 48,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
-                color: color.primary.withOpacity(0.08),
+                color: tileColor.withOpacity(0.1),
                 image: imageUrl != null
                     ? DecorationImage(
                         image: NetworkImage(imageUrl!),
@@ -41,25 +49,27 @@ class ZTUIUserTile extends StatelessWidget {
                       )
                     : null,
               ),
-              child: imageUrl == null
-                  ? Icon(Icons.person, color: color.primary)
+              child: imageUrl == null 
+                  ? Icon(icon, color: tileColor, size: 24)
                   : null,
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    name,
-                    style: Theme.of(context).textTheme.titleMedium,
+                    title,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 4),
                   Text(
                     subtitle,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: color.onSurface.withOpacity(0.7),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSurface.withOpacity(0.7),
                     ),
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -67,7 +77,11 @@ class ZTUIUserTile extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            Icon(Icons.chevron_right, color: color.onSurface.withOpacity(0.6)),
+            Icon(
+              Icons.arrow_forward_ios, 
+              size: 16, 
+              color: colorScheme.onSurface.withOpacity(0.4)
+            ),
           ],
         ),
       ),
